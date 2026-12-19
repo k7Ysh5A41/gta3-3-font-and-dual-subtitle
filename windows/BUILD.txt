@@ -1,0 +1,31 @@
+VI Bilingual 1.0 GUI by_k7Ysh5A_41
+Windows x64, single-player. GPL-3.0 for the modified VI-Bilingual code.
+The installer accepts --source to save this ZIP alongside the executable.
+
+From this source directory use Python 3 and Zig 0.14.1 on PATH.
+Create an assets directory. The included installer carries the original
+inputs 101 through 106 and 108 through 109 as ordinary RT_RCDATA resources. To extract them
+for rebuilding, run python Extract.py path/to/setup.exe with pefile installed.
+The external font plugin and user font assets are separate data, not part of
+the VI-Bilingual code. FontPaths.py records the path-only adjustment made
+to the 1.4.1 FontMap DLL (requires the old plugin in assets/full/mods and
+a writable build directory). Resource 103 already incorporates it.
+ShadowPaths.py performs the same path change for SubtitleShadow 1.1.
+The selected pair is 108 + 109 (shadow) or 103 + 106 (standard).
+Both reuse the Full GFX and language sheet. Only one DLL is installed.
+
+zig cc -target x86_64-windows-gnu -mcx16 -O2 -s -shared VI-Bilingual.c -o assets/VI-Bilingual_by_k7Ysh5A_41.dll
+For a new font release only, first run python UpdateFont.py path/to/font-base
+after generating final/ from the immutable raw GFX pair and the merged TTFs.
+This updates both plugin manifests and keeps prior release fingerprints for upgrades.
+
+python BuildResources.py
+zig rc /fo Setup.res Setup.rc
+zig cc -target x86_64-windows-gnu -O2 -s -municode -Wl,--subsystem,windows Install.c Setup.res -lcomctl32 -lcomdlg32 -lgdi32 -luser32 -lbcrypt -lshell32 -ldwmapi -o Setup.exe
+
+Launch normally for the single-page UI. The installer does not save paths.
+The tools run locally in a new staging directory. A partial selection saves
+unselected edits from the verified previous index. The installer moves the
+previous DLL and folder outside mods before publishing the replacement.
+The independent Generator.c is a command-line test driver, not a runtime
+dependency. The original and modified source notices are included.

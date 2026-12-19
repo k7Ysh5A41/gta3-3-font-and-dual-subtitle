@@ -1,6 +1,17 @@
 # VI 字体与双语 · by_k7Ysh5A_41
 
-单机版 1.0.2.1。支持简体字幕加英文、繁体转简体加英文、繁体转简体单行。短信和任务名称可在生成索引时单独选模式。使用简体中文游戏界面。仓库仅提供源码，无游戏文件、字体、生成表或第三方 DLL。
+单机版 1.0.2.1。支持简体字幕加英文、繁体转简体加英文、繁体转简体单行。短信和任务名称可在生成索引时单独选模式。使用简体中文游戏界面。请根据使用平台下载对应安装包。
+
+| 平台 | 发行版 | 安装方法 |
+| --- | --- | --- |
+| Windows x64 | [VODKA 1.0](https://github.com/k7Ysh5A41/gta3-3-font-and-dual-subtitle/releases/tag/vodka-v1.0) | 退出游戏，运行附件中的 EXE，选择字体与文本模式。 |
+| Linux / SteamOS x86-64 | [PengVIn 1.0](https://github.com/k7Ysh5A41/gta3-3-font-and-dual-subtitle/releases/tag/pengvin-v1.0) | 先用 Windows 安装器生成资源，解压附件中的 PengVIn ZIP，进入 PV 目录执行 `bash Install.sh`。 |
+
+两个发行版均适用于单机。请下载带平台名称的附件。GitHub 自动生成的 Source code 是源码。可对照 [SHA-256](releases/1.0/SHA256SUMS) 校验文件。
+
+### 编译 Windows 图形安装器
+
+在 `windows` 中按 [BUILD.txt](windows/BUILD.txt) 操作。使用 `Extract.py` 可从上面的 Windows 发行版提取构建所需的资源。需要重新编译时，请在独立目录中操作，避免覆盖现有资源。
 
 ## Windows x64 / VODKA
 

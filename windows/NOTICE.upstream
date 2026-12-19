@@ -1,0 +1,30 @@
+# NOTICE
+
+This repository is a non-commercial fan translation project.
+
+- **Game:** Grand Theft Auto VI. All game text, assets, trademarks and copyrights
+  belong to Rockstar Games and Take-Two Interactive. This project is not
+  affiliated with, endorsed by, or sponsored by them.
+- **Name:** "GTA Kaunas 2" is the community project's fan name. It is not a
+  standalone game and is not an official Grand Theft Auto product.
+- **Logo:** original fan artwork; no Rockstar Games assets or official GTA VI
+  logo are used.
+- **Runtime:** the hook used with this translation is a modification of
+  **Mandy / Leonida** (GPL-3.0), https://github.com/ProjectLeonida/mandy.
+  The modified source is distributed under GPL-3.0 in this repository.
+- **Arabic hook reference:** the full-length text lookup approach follows
+  **Tetn5/GTA6-Arabic** (https://github.com/Tetn5/GTA6-Arabic). Credit to the author.
+- **Injector:** `tools/lt-inject` is an original GPL-3.0-or-later utility;
+  source and binary are included. No game files are distributed.
+- **Legacy sources:** VIctory / VIctory-NVIDIA and the Arabic hook are historical
+  references for the text-hook technique. No VIctory binaries are distributed;
+  the supported runtime is LARP.
+- **Game data:** no game files (`*.rpf`, executables, textures, audio) or
+  extracted game text are distributed here. The translation pack contains only
+  hashes and Lithuanian strings.
+- **No circumvention:** this project does not contain or distribute product keys,
+  decryption keys, DRM bypasses or anti-cheat bypasses.
+
+If you are a rights holder and want content removed, open an issue or contact the
+repository owner; the affected files will be removed promptly.
+

@@ -1,0 +1,24 @@
+VI-Bilingual Native 0.6.4 GUI, modified 2026-12-18.
+Single-player subtitle and phone message overlay for VODKA on Windows x64.
+The modified text plugin and generator are provided under GPL-3.0.
+See LICENSE and NOTICE.upstream for the original project's historical
+credits. This package contains the source for the modified components.
+No affiliation with Rockstar Games or Take-Two Interactive.
+No RPF archives, game executables or pre-generated captions are included.
+The private installer includes the user-supplied Full 1.4.1 font resources.
+
+dict.h is adapted from OpenCC (Copyright BYVoid and OpenCC contributors,
+https://github.com/BYVoid/OpenCC), using dictionaries supplied in
+opencc-python-reimplemented 0.1.7. TWVariantsRev and TWVariantsRevPhrases,
+TSCharacters and TSPhrases were combined into two passes and reduced to
+each key's first candidate. See licenses/OpenCC-Apache-2.0.txt.
+
+The separately distributed ViceRPF executable is covered by licenses/ViceRPF-LICENSE
+and licenses/THIRD_PARTY_NOTICES.md.
+
+File name research credit goes to OpenVI-CE (GTA6-StringsDatabase)
+and ViceViewerVI. No name list is included. The runtime uses the new signed resource directory. The builder reads the PSIN message record map and
+offers independent subtitle and phone output modes.
+
+Archive identification reference for cellphone_texts and cellphone_contacts
+https://github.com/OpenVI-CE-Team/GTA6-StringsDatabase/tree/main/GTA6/ArchiveItems/pack/story000

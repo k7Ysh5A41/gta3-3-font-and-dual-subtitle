@@ -1,0 +1,14 @@
+windows/out/
+**/assets/
+**/templates/
+**/base/
+**/final/
+**/fonts/
+*.log
+*.so
+*.dll
+*.exe
+*.ttf
+*.gfx
+*.zmt
+__pycache__/

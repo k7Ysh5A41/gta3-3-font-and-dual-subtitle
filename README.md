@@ -7,7 +7,7 @@
 | Windows x64 | [VODKA 1.1](https://github.com/k7Ysh5A41/gta3-3-font-and-dual-subtitle/releases/tag/vodka-v1.1) | 退出游戏，运行附件中的 EXE，选择字体与文本模式。 |
 | Linux / SteamOS x86-64 | [PengVIn 1.1](https://github.com/k7Ysh5A41/gta3-3-font-and-dual-subtitle/releases/tag/pengvin-v1.1) | 先用 Windows 安装器生成资源，解压附件中的 PengVIn ZIP，进入 PV 目录执行 `bash Install.sh`。 |
 
-两个发行版均适用于单机。请下载带平台名称的附件。GitHub 自动生成的 Source code 是源码。下载后可对照发行页列出的 SHA-256 校验文件。
+两个发行版均适用于单机。请下载带平台名称的附件。GitHub 自动生成的 Source code 是源码。下载后可对照 [1.1 发行文件的 SHA-256](releases/1.1/SHA256SUMS) 校验文件。
 
 ### 从 1.0 升级
 

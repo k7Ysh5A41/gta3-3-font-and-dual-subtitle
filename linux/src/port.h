@@ -22,6 +22,7 @@ static int init(const pengvin_host_api_t*h,pengvin_mod_callbacks_t*c){
  memcpy(dir,h->mod_dir.data,h->mod_dir.len);dir[h->mod_dir.len]=0;
  snprintf(logname,sizeof logname,"%s/PengVIn-VI.log",dir);
  FILE*f=fopen(logname,"w");if(f)fclose(f);
+ note("VI Bilingual / FontMap 1.1 · PengVIn\n");
  memory=h->memory;if(!memory.read)return 0;
  c->size=sizeof *c;image=(BYTE*)h->title_base;
  if(!image||h->title_image_size<0xab44500){note("STOP image size\n");return 0;}

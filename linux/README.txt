@@ -1,5 +1,5 @@
 PengVIn 0.3.0 · ABI 1.4 · Linux x86-64 · 游戏 1.0.2.1
-这是非官方移植测试版。已模拟测试，未在实际游戏中验证。
+VI 字体与双语 1.1 正式版（非官方移植）。已模拟测试，未在实际游戏中验证。
 
 退出 PengVIn，进入 SteamOS 桌面，先在 Dolphin 打开 Windows10 分区。
 解压后在 Install.sh 所在目录右键打开终端，执行
@@ -14,7 +14,7 @@ bash Install.sh "/run/media/$USER/Windows10/PA"
 不改 Windows 文件，不装 DLL，不修改启动参数和启用状态文件。
 
 在启动器 Mods 页确认 VI-Bilingual 和 VI-FontMap 都已开启，选择正常启动，游戏文本选简体中文。
-双语模式、短信和任务名取决于 Windows 已生成的 VIZDB601 表，字体支持原 1.0 整合包的标准和投影样式。
+双语模式、短信和任务名取决于 Windows 已生成的 VIZDB601 表，字体支持1.0 和 1.1 整合包的标准和投影样式。
 仅导入已有内容。Windows 更新资源后再次运行安装脚本即可同步。
 每个插件目录下的 PengVIn-VI.log 记录最近一次初始化、表挂载与字体匹配情况。
 STAGED 表示已提交加载请求。MOUNT 表示文本表已挂载，MATCH 表示命中对应资源。

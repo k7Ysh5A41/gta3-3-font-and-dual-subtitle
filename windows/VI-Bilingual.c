@@ -92,7 +92,7 @@ static DWORD WINAPI start(void *module){
  WCHAR *slash=wcsrchr(dir,L'\\');if(!slash)return 0;slash[1]=0;
  wcscpy(logfile,dir);wcscat(logfile,L"VI-Bilingual_by_k7Ysh5A_41.log");
  logh=CreateFileW(logfile,GENERIC_WRITE,FILE_SHARE_READ|FILE_SHARE_DELETE,NULL,CREATE_ALWAYS,FILE_ATTRIBUTE_NORMAL,NULL);
- note("VI-Bilingual Native 0.6.4 by_k7Ysh5A_41 / VODKA x64 / SC subtitles\r\n");
+ note("VI-Bilingual Native 1.1 by_k7Ysh5A_41 / VODKA x64 / SC subtitles\r\n");
  if(!load_config(slash+1))return 0;
  HMODULE pinned;
  if(!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS|GET_MODULE_HANDLE_EX_FLAG_PIN,(LPCWSTR)module,&pinned))return 0;

@@ -1,4 +1,4 @@
-// VI-Bilingual Native 1.0 GUI three-mode subtitle builder. Windows x64.
+// VI-Bilingual Native 1.1 GUI three-mode subtitle builder. Windows x64.
 // See BUILD.txt for resource and linker flags.
 #define _WIN32_WINNT 0x0a00
 #define WIN32_LEAN_AND_MEAN

@@ -49,7 +49,7 @@ with tempfile.TemporaryDirectory(dir=mods,prefix=".VI-import-") as tmp:
         lib=ident+".so"
         shutil.copyfile(lib,d/lib)
         (d/".vi-import").touch()
-        (d/"mod.toml").write_text(f'name = "{ident}"\nversion = "1.0.0"\nlibrary = "{lib}"\nenabled = true\nabi = "1.4"\n')
+        (d/"mod.toml").write_text(f'name = "{ident}"\nversion = "1.1.0"\nlibrary = "{lib}"\nenabled = true\nabi = "1.4"\n')
         jobs.append((d,dest))
     b,f=[p[0] for p in jobs]
     t=b/("VI-Texts"+suffix);t.mkdir()
@@ -88,4 +88,4 @@ with tempfile.TemporaryDirectory(dir=mods,prefix=".VI-import-") as tmp:
             if dest.exists():dest.rename(d)
             if old.exists():old.rename(dest)
         raise
-print("安装完成。请在 PengVIn 的 Mods 中确认两个插件已启用，游戏文本选简体中文。")
+print("1.1 正式版安装完成。请在 PengVIn 的 Mods 中确认两个插件已启用，游戏文本选简体中文。")

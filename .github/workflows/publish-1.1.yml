@@ -1,0 +1,65 @@
+name: Publish VODKA and PengVIn 1.1
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-1.1.yml']
+permissions:
+  contents: write
+concurrency: fontmap-release-1-1
+jobs:
+  release:
+    if: github.repository == 'k7Ysh5A41/gta3-3-font-and-dual-subtitle'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      OLD: VODKA-VI-Bilingual-FontMap-1.0_by_k7Ysh5A_41.exe
+      WIN: VODKA-VI-Bilingual-FontMap-1.1_by_k7Ysh5A_41.exe
+      PV: PengVIn-VI-Bilingual-FontMap-1.1_by_k7Ysh5A_41.zip
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check 1.0 input files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release download vodka-v1.0 -p "$OLD"
+          grep -F "  $OLD" releases/1.0/SHA256SUMS | sha256sum -c -
+      - name: Build the Windows x64 installer and Linux plugins
+        run: |
+          set -euo pipefail
+          python -m pip install --only-binary=:all: pefile==2024.8.26 ziglang==0.14.1
+          export PATH="$(python -c 'import ziglang, pathlib; print(pathlib.Path(ziglang.__file__).parent)'):$PATH"
+          bash linux/src/build.sh
+          cd windows
+          python Extract.py "../$OLD"
+          zig cc -target x86_64-windows-gnu -mcx16 -O2 -s -shared VI-Bilingual.c -o assets/VI-Bilingual_by_k7Ysh5A_41.dll
+          python BuildResources.py
+          zig rc /fo Setup.res Setup.rc
+          zig cc -target x86_64-windows-gnu -O2 -s -municode -Wl,--subsystem,windows Install.c Setup.res -lcomctl32 -lcomdlg32 -lgdi32 -luser32 -lbcrypt -lshell32 -ldwmapi -o "../$WIN"
+      - name: Check embedded resources and package Linux x64
+        run: |
+          set -euo pipefail
+          python releases/1.1/package.py "$OLD" "$WIN" "$PV"
+          sha256sum "$WIN" "$PV" | tee SHA256SUMS
+          for platform in windows linux; do
+            file="$WIN"
+            if [[ "$platform" == linux ]]; then file="$PV"; fi
+            cp "releases/1.1/$platform.md" "$platform.md"
+            printf '\nSHA-256\n\n    %s\n' "$(sha256sum "$file" | cut -d' ' -f1)" >> "$platform.md"
+          done
+      - name: Publish verified releases and recheck public downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release create pengvin-v1.1 "$PV" --target "$GITHUB_SHA" --title 'PengVIn 1.1 正式版 · Linux / SteamOS 字体与双语插件' --notes-file linux.md --latest=false
+          gh release create vodka-v1.1 "$WIN" --target "$GITHUB_SHA" --title 'VODKA 1.1 正式版 · Windows x64 字体与双语安装器' --notes-file windows.md --latest
+          mkdir verify
+          gh release download vodka-v1.1 --dir verify --pattern "$WIN"
+          gh release download pengvin-v1.1 --dir verify --pattern "$PV"
+          (cd verify && sha256sum -c ../SHA256SUMS)

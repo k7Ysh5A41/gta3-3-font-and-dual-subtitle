@@ -86,7 +86,7 @@ static void draw(HDC d){
  paintText(dc,L"GTA6字体包安装器",box(86,14,222,50),2,INK,0);
  RECT versionBox=box(311,27,49,25);
  block(dc,versionBox,LIGHT,RGB(131,64,107),7);
- paintText(dc,L"1.0",versionBox,1,PINK,DT_CENTER);
+ paintText(dc,L"1.1",versionBox,1,PINK,DT_CENTER);
  for(int k=0;k<2;k++){
   int y=80+52*k;
   paintText(dc,k?L"VODKA":L"游戏程序",box(26,y,160,22),1,INK,0);

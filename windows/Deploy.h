@@ -67,6 +67,7 @@ static int prepare(void){
     return fail(L"原有插件或目录不完整，未覆盖。");
   Buf before=loadWide(priorPlug,2u<<20);
   int ok=digest(before,legacy?(isFont?oldFont:oldText):hashes[isFont?2:1]);
+  if(!ok&&!isFont&&!legacy)ok=digest(before,textV10);
   if(!ok&&isFont)ok=digest(before,legacy?oldShadow:hashes[7]);
   if(!ok&&isFont&&!legacy){
    for(size_t j=0;j<sizeof(fontReleases)/sizeof(fontReleases[0])&&!ok;j++)

@@ -1,11 +1,12 @@
-VI Bilingual 1.0 GUI by_k7Ysh5A_41
+VI Bilingual 1.1 GUI by_k7Ysh5A_41
 Windows x64, single-player. GPL-3.0 for the modified VI-Bilingual code.
 The installer accepts --source to save this ZIP alongside the executable.
 
 From this source directory use Python 3 and Zig 0.14.1 on PATH.
-Create an assets directory. The included installer carries the original
+Create an assets directory. The 1.0 and 1.1 installers carry
 inputs 101 through 106 and 108 through 109 as ordinary RT_RCDATA resources. To extract them
 for rebuilding, run python Extract.py path/to/setup.exe with pefile installed.
+Always recompile resource 102 below for 1.1 before running BuildResources.py.
 The external font plugin and user font assets are separate data, not part of
 the VI-Bilingual code. FontPaths.py records the path-only adjustment made
 to the 1.4.1 FontMap DLL (requires the old plugin in assets/full/mods and

@@ -48,7 +48,7 @@ static int findPhone(Phone*p,int saveCopy){
  if(!regular(archive)){puts("找不到剧情主包");show(archive);return 0;}
  FILE*log=fopen("SMS-Report.txt","wb");
  if(!log)return 0;
- fprintf(log,"VI SMS 0.6.4\narchive=pack/story000/story000.rpf\n");
+ fprintf(log,"VI SMS 1.1\narchive=pack/story000/story000.rpf\n");
  fputs("File name reference: OpenVI-CE / GTA6-StringsDatabase\n",log);
  puts("读取剧情主包目录。不会解压整个归档。");show(archive);fflush(stdout);
  wchar_t args[W*2+8];swprintf(args,COUNT(args),L"-r \"%ls\"",archive);
